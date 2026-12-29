@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Jinia!! 🎂💗🎀</title>
+  <meta name="description" content="A magical, interactive birthday surprise created with endless love for our dearest sister Jinia!" />
+  <meta property="og:title" content="Happy Birthday Jinia!! 🎂💗" />
+  <meta property="og:description" content="Someone very special is celebrating today! Open your magical birthday surprise, Jinia 🎀🧋✨" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#ffb6d5" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@400;500;600;700&family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+  <!-- Full-viewport confetti & sparkle canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating popup layer (boba love bursts, floating hugs, compliments) -->
+  <div id="popup-layer" aria-hidden="true"></div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ========================
+       1. WELCOME SURPRISE SCREEN
+       ======================== -->
+  <section id="welcome-screen" class="welcome-screen" aria-label="Birthday welcome screen">
+    <div class="welcome-glow welcome-glow-1" aria-hidden="true"></div>
+    <div class="welcome-glow welcome-glow-2" aria-hidden="true"></div>
+    <div class="welcome-glow welcome-glow-3" aria-hidden="true"></div>
+
+    <!-- Ambient fairy lights on welcome -->
+    <div class="fairy-lights" aria-hidden="true">
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    </div>
+
+    <!-- Floating welcome background elements populated by JS -->
+    <div id="welcome-floats" class="ambient-floats" aria-hidden="true"></div>
+
+    <div class="welcome-card">
+      <div class="welcome-ribbon-bow" aria-hidden="true">
+        <svg viewBox="0 0 120 70" class="bow-svg">
+          <path d="M60 35 C42 10, 10 8, 12 34 C14 55, 42 48, 60 35 Z" fill="#ffb3d4" stroke="#f078ad" stroke-width="2.5" />
+          <path d="M60 35 C78 10, 110 8, 108 34 C106 55, 78 48, 60 35 Z" fill="#c9b1ff" stroke="#9977eb" stroke-width="2.5" />
+          <path d="M52 38 Q38 58 28 66 L44 62 Q52 50 58 40 Z" fill="#ffb3d4" stroke="#f078ad" stroke-width="2" />
+          <path d="M68 38 Q82 58 92 66 L76 62 Q68 50 62 40 Z" fill="#c9b1ff" stroke="#9977eb" stroke-width="2" />
+          <ellipse cx="60" cy="35" rx="11" ry="9" fill="#ffe1c9" stroke="#f09980" stroke-width="2.5" />
+        </svg>
+      </div>
+
+      <!-- Cute welcome boba mascot -->
+      <div class="welcome-boba-wrap" aria-hidden="true">
+        <svg viewBox="0 0 160 190" class="boba-svg welcome-boba-svg">
+          <defs>
+            <linearGradient id="wb-cup" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fff8fa" />
+              <stop offset="32%" stop-color="#ffe1ef" />
+              <stop offset="100%" stop-color="#ffbad8" />
+            </linearGradient>
+            <linearGradient id="wb-lid" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#f6d5ff" />
+              <stop offset="50%" stop-color="#ffe9f3" />
+              <stop offset="100%" stop-color="#d7c2ff" />
+            </linearGradient>
+          </defs>
+          <!-- Straw -->
+          <g class="boba-straw">
+            <rect x="74" y="10" width="16" height="58" rx="7" fill="#c9b1ff" stroke="#9474e6" stroke-width="3" transform="rotate(8 82 39)" />
+            <line x1="76" y1="22" x2="90" y2="27" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.8" />
+            <line x1="74" y1="36" x2="88" y2="41" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.8" />
+          </g>
+          <!-- Cup body -->
+          <path d="M36 62 L124 62 L111 162 Q109 172 98 172 L62 172 Q51 172 49 162 Z" fill="url(#wb-cup)" stroke="#ea7faf" stroke-width="3.5" stroke-linejoin="round" />
+          <!-- Milk foam swirl -->
+          <path d="M38 78 Q56 90 80 79 Q104 68 122 80 L124 62 L36 62 Z" fill="#fffdfc" opacity="0.88" />
+          <!-- Lid dome -->
+          <path d="M30 63 Q32 32 80 32 Q128 32 130 63 Z" fill="url(#wb-lid)" stroke="#b388eb" stroke-width="3" />
+          <rect x="26" y="59" width="108" height="12" rx="6" fill="#ffd9ea" stroke="#ea7faf" stroke-width="3" />
+          <!-- Cup gloss -->
+          <path d="M47 84 Q49 116 54 142" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0.7" fill="none" />
+          <!-- Tapioca pearls -->
+          <g class="pearls-group">
+            <circle cx="62" cy="155" r="7.5" fill="#54384f" /><circle cx="60" cy="152" r="2" fill="#fff" opacity="0.7" />
+            <circle cx="79" cy="159" r="7.5" fill="#462b42" /><circle cx="77" cy="156" r="2" fill="#fff" opacity="0.7" />
+            <circle cx="96" cy="154" r="7.5" fill="#54384f" /><circle cx="94" cy="151" r="2" fill="#fff" opacity="0.7" />
+            <circle cx="70" cy="144" r="6.5" fill="#5d3f57" /><circle cx="68" cy="142" r="1.8" fill="#fff" opacity="0.7" />
+            <circle cx="88" cy="142" r="6.5" fill="#4d3147" /><circle cx="86" cy="140" r="1.8" fill="#fff" opacity="0.7" />
+          </g>
+          <!-- Rising bubbles -->
+          <circle class="cup-bubble b1" cx="56" cy="134" r="3.5" fill="#fff" opacity="0.85" />
+          <circle class="cup-bubble b2" cx="101" cy="136" r="3" fill="#fff" opacity="0.85" />
+          <circle class="cup-bubble b3" cx="80" cy="132" r="2.5" fill="#fff" opacity="0.85" />
+          <!-- Kawaii face -->
+          <ellipse cx="56" cy="117" rx="8" ry="5" fill="#ff8db7" opacity="0.65" />
+          <ellipse cx="104" cy="117" rx="8" ry="5" fill="#ff8db7" opacity="0.65" />
+          <g class="kawaii-eyes">
+            <circle cx="64" cy="109" r="5.5" fill="#4b3248" />
+            <circle cx="62" cy="107" r="2" fill="#fff" />
+            <circle cx="96" cy="109" r="5.5" fill="#4b3248" />
+            <circle cx="94" cy="107" r="2" fill="#fff" />
+          </g>
+          <path d="M72 117 Q80 126 88 117" fill="none" stroke="#4b3248" stroke-width="3.2" stroke-linecap="round" />
+          <!-- Tiny floating heart -->
+          <path class="mini-heart-float" d="M126 42 C126 36, 134 36, 134 42 C134 36, 142 36, 142 42 C142 49, 134 55, 134 55 C134 55, 126 49, 126 42 Z" fill="#ff6b9d" />
+        </svg>
+      </div>
+
+      <p class="welcome-kicker">✨ A little magical surprise awaits ✨</p>
+      <h1 class="welcome-title">Someone very special is celebrating today! 🎀</h1>
+      <p class="welcome-sub">Made with endless love, giggles, pastel confetti &amp; extra boba pearls just for you 💗</p>
+
+      <button id="open-surprise-btn" class="btn-magical btn-lg" type="button">
+        <span>OPEN YOUR BIRTHDAY SURPRISE 💗</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Floating Navigation Pill (appears after opening) -->
+  <nav id="floating-nav" class="floating-nav" aria-label="Page sections">
+    <a href="#hero" class="nav-pill active">Home</a>
+    <a href="#memories" class="nav-pill">Memories</a>
+    <a href="#letter" class="nav-pill">Letter</a>
+    <a href="#boba-land" class="nav-pill">Boba</a>
+    <a href="#magic-zone" class="nav-pill">Magic</a>
+    <a href="#finale" class="nav-pill">Surprise</a>
+  </nav>
+
+  <!-- Subtle Sound Toggle -->
+  <button id="sound-toggle" class="sound-toggle" type="button" aria-label="Toggle birthday chime sounds" aria-pressed="true" title="Toggle cute sound effects">
+    <span id="sound-icon">🎵</span>
+  </button>
+
+  <!-- ========================
+       MAIN BIRTHDAY EXPERIENCE
+       ======================== -->
+  <main id="main-content" class="main-content" aria-hidden="true">
+
+    <!-- Background floating ambient elements -->
+    <div id="global-floats" class="ambient-floats fixed-floats" aria-hidden="true"></div>
+
+    <!-- Top Fairy Lights -->
+    <div class="fairy-lights top-lights" aria-hidden="true">
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span>
+    </div>
+
+    <!-- ========================
+         2. MAIN BIRTHDAY HERO
+         ======================== -->
+    <section id="hero" class="section hero-section">
+      <div class="hero-halo" aria-hidden="true"></div>
+
+      <!-- Rising balloons framing hero -->
+      <div id="hero-balloons" class="hero-balloons" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-text reveal">
+          <span class="badge-pastel">🎀 Official Birthday Girl Day 🎀</span>
+          <h1 class="hero-title">
+            <span class="shimmer-text">HAPPY BIRTHDAY</span>
+            <span class="hero-name">JINIA!! 🎂💗</span>
+          </h1>
+          <p class="hero-subtitle">
+            To my sweetest sister, my forever little sunshine, my partner in laughter and my special person. Today is all about YOU!
+          </p>
+
+          <div class="hero-actions">
+            <a href="#memories" class="btn-magical">
+              <span>Explore Your Surprise ✨</span>
+            </a>
+            <button id="hero-confetti-btn" class="btn-soft" type="button">
+              <span>Shower Confetti 🎉</span>
+            </button>
+          </div>
+
+          <div class="hero-mini-chips">
+            <span class="chip">🌸 Sweetest Sister</span>
+            <span class="chip">🧋 Boba Queen</span>
+            <span class="chip">✨ Pure Sunshine</span>
+          </div>
+        </div>
+
+        <!-- Cute waving boba character -->
+        <div class="hero-mascot reveal" aria-label="Cute boba character waving hello to Jinia">
+          <div class="speech-bubble">Hiii Jinia! Happy Birthday!! 💗</div>
+          <svg viewBox="0 0 240 240" class="waving-boba-svg" role="img" aria-label="Animated smiling boba tea cup waving hello">
+            <defs>
+              <linearGradient id="hb-cup" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fffafd" />
+                <stop offset="30%" stop-color="#ffe2ef" />
+                <stop offset="70%" stop-color="#ffc3dd" />
+                <stop offset="100%" stop-color="#e5cbff" />
+              </linearGradient>
+              <linearGradient id="hb-lid" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ffe3d2" />
+                <stop offset="50%" stop-color="#fff4f9" />
+                <stop offset="100%" stop-color="#dfd0ff" />
+              </linearGradient>
+            </defs>
+
+            <!-- Soft ground shadow -->
+            <ellipse cx="120" cy="216" rx="58" ry="12" fill="#e5b8d4" opacity="0.45" />
+
+            <!-- Sparkle stars around character -->
+            <path class="star-twinkle st1" d="M36 62 L40 72 L50 76 L40 80 L36 90 L32 80 L22 76 L32 72 Z" fill="#ffd166" />
+            <path class="star-twinkle st2" d="M204 52 L207 60 L215 63 L207 66 L204 74 L201 66 L193 63 L201 60 Z" fill="#ff99c8" />
+            <circle class="star-twinkle st3" cx="50" cy="148" r="5" fill="#c9b1ff" />
+
+            <g class="mascot-bob">
+              <!-- Waving arm on right -->
+              <g class="waving-arm">
+                <path d="M164 134 Q194 126 198 98" fill="none" stroke="#ea7faf" stroke-width="11" stroke-linecap="round" />
+                <path d="M164 134 Q194 126 198 98" fill="none" stroke="#fff4f9" stroke-width="6" stroke-linecap="round" />
+                <circle cx="198" cy="96" r="8.5" fill="#ffe3ef" stroke="#ea7faf" stroke-width="3" />
+              </g>
+              <!-- Resting cute arm on left -->
+              <path d="M76 136 Q52 146 58 164" fill="none" stroke="#ea7faf" stroke-width="11" stroke-linecap="round" />
+              <path d="M76 136 Q52 146 58 164" fill="none" stroke="#fff4f9" stroke-width="6" stroke-linecap="round" />
+
+              <!-- Cute pastel straw -->
+              <g transform="rotate(-7 115 48)">
+                <rect x="108" y="18" width="18" height="66" rx="8" fill="#ffb8d9" stroke="#e06f9f" stroke-width="3.2" />
+                <line x1="110" y1="30" x2="124" y2="35" stroke="#fff" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="110" y1="45" x2="124" y2="50" stroke="#fff" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="110" y1="60" x2="124" y2="65" stroke="#fff" stroke-width="3.5" stroke-linecap="round" />
+              </g>
+
+              <!-- Tiny party hat -->
+              <g transform="translate(128, 34) rotate(16)">
+                <path d="M0 0 L-18 36 L18 36 Z" fill="#c9b1ff" stroke="#8f6ee0" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M-12 24 L12 24" stroke="#ffe1a8" stroke-width="4" stroke-linecap="round" />
+                <circle cx="0" cy="-2" r="5.5" fill="#ff8db7" stroke="#e06f9f" stroke-width="2" />
+              </g>
+
+              <!-- Cup body -->
+              <path d="M72 88 L168 88 L153 196 Q151 206 138 206 L102 206 Q89 206 87 196 Z" fill="url(#hb-cup)" stroke="#e679a8" stroke-width="3.5" stroke-linejoin="round" />
+              <!-- Milk wave -->
+              <path d="M74 106 Q96 118 120 105 Q144 92 166 106 L168 88 L72 88 Z" fill="#ffffff" opacity="0.9" />
+              <!-- Dome lid -->
+              <path d="M66 88 Q68 54 120 54 Q172 54 174 88 Z" fill="url(#hb-lid)" stroke="#b388eb" stroke-width="3.2" />
+              <rect x="62" y="84" width="116" height="12" rx="6" fill="#ffd6e8" stroke="#e679a8" stroke-width="3" />
+              <!-- Gloss -->
+              <path d="M84 114 Q86 146 92 174" stroke="#fff" stroke-width="5.5" stroke-linecap="round" opacity="0.72" fill="none" />
+
+              <!-- Tapioca pearls -->
+              <circle cx="101" cy="189" r="8" fill="#52354e" /><circle cx="99" cy="186" r="2.2" fill="#fff" opacity="0.75" />
+              <circle cx="120" cy="193" r="8" fill="#41263d" /><circle cx="118" cy="190" r="2.2" fill="#fff" opacity="0.75" />
+              <circle cx="139" cy="188" r="8" fill="#52354e" /><circle cx="137" cy="185" r="2.2" fill="#fff" opacity="0.75" />
+              <circle cx="110" cy="176" r="7" fill="#5e3e58" /><circle cx="108" cy="174" r="2" fill="#fff" opacity="0.75" />
+              <circle cx="130" cy="175" r="7" fill="#4b3046" /><circle cx="128" cy="173" r="2" fill="#fff" opacity="0.75" />
+
+              <!-- Rising cup bubbles -->
+              <circle class="cup-bubble b1" cx="96" cy="166" r="3.5" fill="#fff" opacity="0.9" />
+              <circle class="cup-bubble b2" cx="144" cy="168" r="3" fill="#fff" opacity="0.9" />
+              <circle class="cup-bubble b3" cx="122" cy="162" r="2.8" fill="#fff" opacity="0.9" />
+
+              <!-- Cute smiling face -->
+              <ellipse cx="94" cy="144" rx="9" ry="5.5" fill="#ff8db7" opacity="0.65" />
+              <ellipse cx="146" cy="144" rx="9" ry="5.5" fill="#ff8db7" opacity="0.65" />
+              <g class="kawaii-eyes">
+                <circle cx="102" cy="136" r="6" fill="#4a2e46" />
+                <circle cx="100" cy="134" r="2.3" fill="#fff" />
+                <circle cx="138" cy="136" r="6" fill="#4a2e46" />
+                <circle cx="136" cy="134" r="2.3" fill="#fff" />
+              </g>
+              <path d="M111 144 Q120 154 129 144" fill="none" stroke="#4a2e46" stroke-width="3.4" stroke-linecap="round" />
+
+              <!-- Cute little heart ribbon on rim -->
+              <path d="M116 90 C116 86, 120 86, 120 90 C120 86, 124 86, 124 90 C124 94, 120 97, 120 97 C120 97, 116 94, 116 90 Z" fill="#ff5c97" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span>Scroll down for your memories</span>
+        <span class="scroll-arrow">↓</span>
+      </div>
+    </section>
+
+    <!-- Cute Ribbon Divider -->
+    <div class="section-divider" aria-hidden="true">
+      <span>🌸</span><span class="divider-line"></span><span>💗</span><span class="divider-line"></span><span>🌸</span>
+    </div>
+
+    <!-- ========================
+         3. OUR BEAUTIFUL MEMORIES
+         ======================== -->
+    <section id="memories" class="section memories-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">📸 Keepsake Scrapbook</span>
+          <h2 class="section-title">Ur Beautiful Memories</h2>
+          <p class="section-desc">Every photo holds a piece of laughter, childhood magic, and the sweetest smile in the world. Tap any memory to view it up close! 💗</p>
+        </div>
+
+        <div class="gallery-grid">
+          <!-- Photo 1: Taj Mahal childhood memory -->
+          <article class="memory-card memory-card-left reveal" data-photo-index="0" tabindex="0" role="button" aria-label="Open Taj Mahal childhood memory photo">
+            <div class="washi-tape tape-pink" aria-hidden="true"></div>
+            <div class="memory-tag">Nostalgic Memory ✨</div>
+            <div class="photo-frame frame-taj">
+              <img src="assets/taj-mahal.jpg" alt="Jinia smiling coolly in sunglasses as a child in front of the Taj Mahal" loading="eager" />
+              <div class="photo-hover-hint">Click to view full memory 🔍</div>
+            </div>
+            <div class="memory-caption">
+              <p class="caption-text">Little memories, endless happiness ✨</p>
+              <span class="caption-sub">Forever our coolest Taj Mahal pose</span>
+            </div>
+            <span class="card-heart" aria-hidden="true">💗</span>
+          </article>
+
+          <!-- Photo 2: Smiling Selfie (Highlighted Centerpiece) -->
+          <article class="memory-card memory-card-featured reveal" data-photo-index="1" tabindex="0" role="button" aria-label="Open close-up smiling selfie photo">
+            <div class="featured-crown" aria-hidden="true">👑</div>
+            <div class="washi-tape tape-lavender" aria-hidden="true"></div>
+            <div class="memory-tag tag-featured">Spotlight Smile 💗</div>
+            <div class="photo-frame frame-selfie">
+              <img src="assets/smiling-selfie.jpg" alt="Close-up smiling selfie of Jinia" loading="eager" />
+              <div class="photo-hover-hint">Click to view full memory 🔍</div>
+            </div>
+            <div class="memory-caption">
+              <p class="caption-text">That beautiful smile deserves the whole universe! 💗</p>
+              <span class="caption-sub">Our favourite sunshine face</span>
+            </div>
+            <span class="card-heart" aria-hidden="true">🎀</span>
+          </article>
+
+          <!-- Photo 3: Winter Outfit & Sunglasses -->
+          <article class="memory-card memory-card-right reveal" data-photo-index="2" tabindex="0" role="button" aria-label="Open winter outfit and sunglasses photo">
+            <div class="washi-tape tape-peach" aria-hidden="true"></div>
+            <div class="memory-tag tag-style">Superstar Mode 😎</div>
+            <div class="photo-frame frame-winter">
+              <img src="assets/winter-superstar.jpg" alt="Jinia in a cozy winter jacket, striped beanie, and stylish sunglasses" loading="eager" />
+              <div class="photo-hover-hint">Click to view full memory 🔍</div>
+            </div>
+            <div class="memory-caption">
+              <p class="caption-text">Our little superstar! 😎🎀</p>
+              <span class="caption-sub">Beanie, shades &amp; main-character energy</span>
+            </div>
+            <span class="card-heart" aria-hidden="true">✨</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <span>🎀</span><span class="divider-line"></span><span>💌</span><span class="divider-line"></span><span>🎀</span>
+    </div>
+
+    <!-- ========================
+         4. SPECIAL LETTER SECTION
+         ======================== -->
+    <section id="letter" class="section letter-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">💌 From My Heart To Yours</span>
+          <h2 class="section-title">A Special Message For My Sister</h2>
+          <p class="section-desc">Tap the cute wax-sealed envelope to open your birthday letter! 🌸</p>
+        </div>
+
+        <div class="envelope-stage reveal">
+          <div id="envelope-wrapper" class="envelope-wrapper" role="button" tabindex="0" aria-expanded="false" aria-label="Click to open birthday letter envelope">
+            <div class="envelope-shadow" aria-hidden="true"></div>
+
+            <div class="envelope">
+              <!-- Back of envelope -->
+              <div class="envelope-back"></div>
+
+              <!-- Stationery Letter inside -->
+              <div id="letter-paper" class="letter-paper">
+                <div class="letter-border">
+                  <div class="letter-stamp-row">
+                    <span class="letter-date">Birthday Edition 🎀</span>
+                    <span class="letter-mini-flower">🌸💗</span>
+                  </div>
+
+                  <div class="letter-body">
+                    <p class="letter-salutation">Dear Jinia,</p>
+                    <p>You are not just my sister; you are one of the most precious gifts life has given me.</p>
+                    <p>I hope your life is always filled with endless smiles, beautiful opportunities, unforgettable adventures and all the happiness your heart can hold.</p>
+                    <p>Never stop being the wonderful, funny, adorable and amazing person you are.</p>
+                    <p>May every dream you have slowly turn into reality, may you always find reasons to smile, and may life surprise you with beautiful moments at every step.</p>
+                    <p>No matter how much we grow up, you will always have a special place in my heart.</p>
+                    <p>Keep shining, keep smiling and keep being YOU!</p>
+                    <p>Sending you the biggest hugs, unlimited love and a lifetime supply of happiness.</p>
+                    <p class="letter-signoff">Love you loads, Jinia! 💗</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Front flaps -->
+              <div class="envelope-front"></div>
+              <!-- Top flap that flips open -->
+              <div class="envelope-flap"></div>
+
+              <!-- Cute heart wax seal -->
+              <div class="wax-seal" aria-hidden="true">
+                <span>💗</span>
+              </div>
+
+              <!-- Envelope front label -->
+              <div class="envelope-label">
+                <span>For Jinia</span>
+                <small>Tap to open 💌</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="letter-controls">
+            <button id="toggle-letter-btn" class="btn-magical" type="button">
+              <span>Open My Letter 💌</span>
+            </button>
+            <button id="send-hug-btn" class="btn-soft" type="button">
+              <span>Send a Hug Back 🫂💗</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <span>🧋</span><span class="divider-line"></span><span>💜</span><span class="divider-line"></span><span>🧋</span>
+    </div>
+
+    <!-- ========================
+         5. BOBA LAND
+         ======================== -->
+    <section id="boba-land" class="section boba-section">
+      <div class="boba-cloud cloud-1" aria-hidden="true"></div>
+      <div class="boba-cloud cloud-2" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">🧋 Sweetest Corner In The Universe</span>
+          <h2 class="section-title">Welcome to Boba Land! 🧋</h2>
+          <p class="boba-quote">“Life is sweeter with a little boba and a sister like you! 🧋💗”</p>
+        </div>
+
+        <div class="boba-trio reveal">
+          <!-- Cup 1: Strawberry Milk -->
+          <button class="boba-cup-card" type="button" data-flavor="Strawberry Milk 🍓" aria-label="Tap Strawberry Milk boba cup">
+            <span class="flavor-pill">Strawberry Milk 🍓</span>
+            <svg viewBox="0 0 150 185" class="boba-svg">
+              <defs>
+                <linearGradient id="bc-pink" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fff4f9" />
+                  <stop offset="35%" stop-color="#ffcce2" />
+                  <stop offset="100%" stop-color="#ff99c2" />
+                </linearGradient>
+              </defs>
+              <g transform="rotate(-6 75 35)">
+                <rect x="68" y="8" width="14" height="58" rx="6" fill="#ff8db7" stroke="#df5a8f" stroke-width="2.6" />
+                <line x1="70" y1="20" x2="80" y2="24" stroke="#fff" stroke-width="2.8" stroke-linecap="round" />
+                <line x1="70" y1="34" x2="80" y2="38" stroke="#fff" stroke-width="2.8" stroke-linecap="round" />
+              </g>
+              <path d="M32 62 L118 62 L106 160 Q104 169 94 169 L56 169 Q46 169 44 160 Z" fill="url(#bc-pink)" stroke="#e06f9e" stroke-width="3" stroke-linejoin="round" />
+              <path d="M34 78 Q54 90 75 78 Q96 66 116 79 L118 62 L32 62 Z" fill="#fffafd" opacity="0.9" />
+              <path d="M27 63 Q29 34 75 34 Q121 34 123 63 Z" fill="#ffe8f2" stroke="#e06f9e" stroke-width="2.8" />
+              <rect x="23" y="59" width="104" height="10" rx="5" fill="#ffd1e5" stroke="#e06f9e" stroke-width="2.6" />
+              <path d="M44 86 Q45 114 50 140" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity="0.7" fill="none" />
+              <g class="pearls-float">
+                <circle cx="58" cy="153" r="7" fill="#54364e" /><circle cx="56" cy="151" r="1.8" fill="#fff" opacity="0.7" />
+                <circle cx="75" cy="157" r="7" fill="#462b42" /><circle cx="73" cy="155" r="1.8" fill="#fff" opacity="0.7" />
+                <circle cx="92" cy="152" r="7" fill="#54364e" /><circle cx="90" cy="150" r="1.8" fill="#fff" opacity="0.7" />
+                <circle cx="67" cy="142" r="6" fill="#5f3e59" /><circle cx="84" cy="141" r="6" fill="#4b3047" />
+              </g>
+              <circle class="cup-bubble b1" cx="52" cy="134" r="3" fill="#fff" opacity="0.9" />
+              <circle class="cup-bubble b2" cx="98" cy="132" r="2.8" fill="#fff" opacity="0.9" />
+              <circle class="cup-bubble b3" cx="76" cy="128" r="2.5" fill="#fff" opacity="0.85" />
+              <ellipse cx="52" cy="116" rx="7" ry="4.5" fill="#ff6b9d" opacity="0.55" />
+              <ellipse cx="98" cy="116" rx="7" ry="4.5" fill="#ff6b9d" opacity="0.55" />
+              <g class="kawaii-eyes">
+                <circle cx="60" cy="108" r="5" fill="#4b2f47" /><circle cx="58" cy="106" r="1.8" fill="#fff" />
+                <circle cx="90" cy="108" r="5" fill="#4b2f47" /><circle cx="88" cy="106" r="1.8" fill="#fff" />
+              </g>
+              <path d="M68 116 Q75 123 82 116" fill="none" stroke="#4b2f47" stroke-width="2.8" stroke-linecap="round" />
+            </svg>
+            <span class="tap-note">Tap to sip!</span>
+          </button>
+
+          <!-- Cup 2: Taro Lavender -->
+          <button class="boba-cup-card featured-boba" type="button" data-flavor="Taro Lavender 💜" aria-label="Tap Taro Lavender boba cup">
+            <span class="flavor-pill pill-lavender">Taro Lavender 💜</span>
+            <svg viewBox="0 0 150 185" class="boba-svg">
+              <defs>
+                <linearGradient id="bc-taro" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fcf8ff" />
+                  <stop offset="35%" stop-color="#e3d0ff" />
+                  <stop offset="100%" stop-color="#c2a3ff" />
+                </linearGradient>
+              </defs>
+              <g transform="rotate(7 75 35)">
+                <rect x="68" y="8" width="14" height="58" rx="6" fill="#ffd0a6" stroke="#e4945e" stroke-width="2.6" />
+                <line x1="70" y1="20" x2="80" y2="24" stroke="#fff" stroke-width="2.8" stroke-linecap="round" />
+                <line x1="70" y1="34" x2="80" y2="38" stroke="#fff" stroke-width="2.8" stroke-linecap="round" />
+              </g>
+              <path d="M32 62 L118 62 L106 160 Q104 169 94 169 L56 169 Q46 169 44 160 Z" fill="url(#bc-taro)" stroke="#926de0" stroke-width="3" stroke-linejoin="round" />
+              <path d="M34 78 Q54 90 75 78 Q96 66 116 79 L118 62 L32 62 Z" fill="#fffdfd" opacity="0.92" />
+              <path d="M27 63 Q29 34 75 34 Q121 34 123 63 Z" fill="#f3ebff" stroke="#926de0" stroke-width="2.8" />
+              <rect x="23" y="59" width="104" height="10" rx="5" fill="#e0d0ff" stroke="#926de0" stroke-width="2.6" />
+              <path d="M44 86 Q45 114 50 140" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity="0.7" fill="none" />
+              <g class="pearls-float">
+                <circle cx="58" cy="153" r="7" fill="#412f58" /><circle cx="56" cy="151" r="1.8" fill="#fff" opacity="0.7" />
+                <circle cx="75" cy="157" r="7" fill="#35224c" /><circle cx="73" cy="155" r="1.8" fill="#fff" opacity="0.7" />
+                <circle cx="92" cy="152" r="7" fill="#412f58" /><circle cx="90" cy="150" r="1.8" fill="#fff" opacity="0.7" />
+                <circle cx="67" cy="142" r="6" fill="#4f3b68" /><circle cx="84" cy="141" r="6" fill="#3d2b54" />
+              </g>
+              <circle class="cup-bubble b2" cx="52" cy="134" r="3" fill="#fff" opacity="0.9" />
+              <circle class="cup-bubble b3" cx="98" cy="132" r="2.8" fill="#fff" opacity="0.9" />
+              <circle class="cup-bubble b1" cx="76" cy="128" r="2.5" fill="#fff" opacity="0.85" />
+              <ellipse cx="52" cy="116" rx="7" ry="4.5" fill="#ff9cc2" opacity="0.65" />
+              <ellipse cx="98" cy="116" rx="7" ry="4.5" fill="#ff9cc2" opacity="0.65" />
+              <path d="M55 109 Q60 103 65 109" fill="none" stroke="#3c2650" stroke-width="3" stroke-linecap="round" />
+              <path d="M85 109 Q90 103 95 109" fill="none" stroke="#3c2650" stroke-width="3" stroke-linecap="round" />
+              <path d="M67 116 Q75 125 83 116" fill="none" stroke="#3c2650" stroke-width="2.8" stroke-linecap="round" />
+              <!-- Cute tiny heart on lid -->
+              <path d="M100 44 C100 39, 106 39, 106 44 C106 39, 112 39, 112 44 C112 49, 106 54, 106 54 C106 54, 100 49, 100 44 Z" fill="#ff74aa" />
+            </svg>
+            <span class="tap-note">Tap to sip!</span>
+          </button>
+
+          <!-- Cup 3: Peach Honey Boba -->
+          <button class="boba-cup-card" type="button" data-flavor="Peach Honey 🍑" aria-label="Tap Peach Honey boba cup">
+            <span class="flavor-pill pill-peach">Peach Honey 🍑</span>
+            <svg viewBox="0 0 150 185" class="boba-svg">
+              <defs>
+                <linearGradient id="bc-peach" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fffaf5" />
+                  <stop offset="35%" stop-color="#ffdfc6" />
+                  <stop offset="100%" stop-color="#ffbb94" />
+                </linearGradient>
+              </defs>
+              <g transform="rotate(-5 75 35)">
+                <rect x="68" y="8" width="14" height="58" rx="6" fill="#c7b2ff" stroke="#8e71dc" stroke-width="2.6" />
+                <line x1="70" y1="20" x2="80" y2="24" stroke="#fff" stroke-width="2.8" stroke-linecap="round" />
+                <line x1="70" y1="34" x2="80" y2="38" stroke="#fff" stroke-width="2.8" stroke-linecap="round" />
+              </g>
+              <path d="M32 62 L118 62 L106 160 Q104 169 94 169 L56 169 Q46 169 44 160 Z" fill="url(#bc-peach)" stroke="#e48f60" stroke-width="3" stroke-linejoin="round" />
+              <path d="M34 78 Q54 90 75 78 Q96 66 116 79 L118 62 L32 62 Z" fill="#fffefc" opacity="0.92" />
+              <path d="M27 63 Q29 34 75 34 Q121 34 123 63 Z" fill="#fff0e3" stroke="#e48f60" stroke-width="2.8" />
+              <rect x="23" y="59" width="104" height="10" rx="5" fill="#ffe1c9" stroke="#e48f60" stroke-width="2.6" />
+              <path d="M44 86 Q45 114 50 140" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity="0.7" fill="none" />
+              <g class="pearls-float">
+                <circle cx="58" cy="153" r="7" fill="#593a2e" /><circle cx="56" cy="151" r="1.8" fill="#fff" opacity="0.7" />
+                <circle cx="75" cy="157" r="7" fill="#472b20" /><circle cx="73" cy="155" r="1.8" fill="#fff" opacity="0.7" />
+                <circle cx="92" cy="152" r="7" fill="#593a2e" /><circle cx="90" cy="150" r="1.8" fill="#fff" opacity="0.7" />
+                <circle cx="67" cy="142" r="6" fill="#684537" /><circle cx="84" cy="141" r="6" fill="#513428" />
+              </g>
+              <circle class="cup-bubble b3" cx="52" cy="134" r="3" fill="#fff" opacity="0.9" />
+              <circle class="cup-bubble b1" cx="98" cy="132" r="2.8" fill="#fff" opacity="0.9" />
+              <circle class="cup-bubble b2" cx="76" cy="128" r="2.5" fill="#fff" opacity="0.85" />
+              <ellipse cx="52" cy="116" rx="7" ry="4.5" fill="#ff8484" opacity="0.52" />
+              <ellipse cx="98" cy="116" rx="7" ry="4.5" fill="#ff8484" opacity="0.52" />
+              <g class="kawaii-eyes">
+                <circle cx="60" cy="108" r="5" fill="#4a3126" /><circle cx="58" cy="106" r="1.8" fill="#fff" />
+                <circle cx="90" cy="108" r="5" fill="#4a3126" /><circle cx="88" cy="106" r="1.8" fill="#fff" />
+              </g>
+              <path d="M68 116 Q75 123 82 116" fill="none" stroke="#4a3126" stroke-width="2.8" stroke-linecap="round" />
+            </svg>
+            <span class="tap-note">Tap to sip!</span>
+          </button>
+        </div>
+
+        <div class="boba-cta reveal">
+          <button id="boba-love-btn" class="btn-magical btn-lg" type="button">
+            <span>JINIA TAKE SOME BOBA LOVE! 🧋💗</span>
+          </button>
+          <p class="boba-counter">
+            Boba love sent: <strong id="boba-count">0</strong> cups 🧋
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <span>🎈</span><span class="divider-line"></span><span>🎁</span><span class="divider-line"></span><span>🎂</span>
+    </div>
+
+    <!-- ========================
+         6. BIRTHDAY MAGIC ZONE
+         ======================== -->
+    <section id="magic-zone" class="section magic-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">✨ Interactive Celebration Playground</span>
+          <h2 class="section-title">The Birthday Magic Zone 🎈</h2>
+          <p class="section-desc">Pop the balloons, blow out your candles, and unwrap every cute birthday gift waiting for you! 🎉</p>
+        </div>
+
+        <div class="magic-grid">
+          <!-- Interactive Balloon Popping Box -->
+          <div class="magic-panel reveal">
+            <div class="panel-head">
+              <h3>🎈 Pop the Balloons!</h3>
+              <span class="counter-pill">Popped: <strong id="pop-count">0</strong></span>
+            </div>
+            <p class="panel-sub">Click any floating balloon for a sparkly pop &amp; mini surprise!</p>
+
+            <div id="balloon-arena" class="balloon-arena" aria-label="Interactive balloon popping area">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="panel-actions">
+              <button id="refill-balloons-btn" class="btn-soft" type="button">Spawn Fresh Balloons 🎈</button>
+            </div>
+          </div>
+
+          <!-- Interactive Birthday Cake -->
+          <div class="magic-panel reveal cake-panel">
+            <div class="panel-head">
+              <h3>🎂 Make a Wish!</h3>
+              <span class="counter-pill" id="candle-status">Candles Lit ✨</span>
+            </div>
+            <p class="panel-sub" id="cake-hint">Tap the glowing candles (or the button) to blow them out &amp; make a wish!</p>
+
+            <div class="cake-stage">
+              <button id="cake-interactive" class="cake-interactive" type="button" aria-label="Blow out or relight birthday cake candles">
+                <svg viewBox="0 0 260 220" class="cake-svg">
+                  <!-- Soft platter -->
+                  <ellipse cx="130" cy="196" rx="108" ry="18" fill="#ffe9f3" stroke="#e9a9c8" stroke-width="3" />
+                  <ellipse cx="130" cy="192" rx="92" ry="12" fill="#fffafd" />
+
+                  <!-- Bottom Tier -->
+                  <rect x="44" y="132" width="172" height="60" rx="16" fill="#ffc2dd" stroke="#e074a3" stroke-width="3" />
+                  <!-- Bottom tier frosting drip -->
+                  <path d="M44 142 Q62 162 78 144 Q96 168 114 145 Q132 166 150 144 Q168 166 186 145 Q202 160 216 142 L216 138 Q216 128 202 128 L58 128 Q44 128 44 138 Z" fill="#fff9f7" stroke="#f0a8c5" stroke-width="2" />
+                  <!-- Cute pearls on bottom tier -->
+                  <circle cx="72" cy="176" r="4" fill="#ffe4b5" />
+                  <circle cx="96" cy="179" r="4" fill="#d9c3ff" />
+                  <circle cx="120" cy="177" r="4" fill="#ff90bd" />
+                  <circle cx="144" cy="179" r="4" fill="#d9c3ff" />
+                  <circle cx="168" cy="177" r="4" fill="#ffe4b5" />
+                  <circle cx="192" cy="176" r="4" fill="#ff90bd" />
+
+                  <!-- Top Tier -->
+                  <rect x="74" y="84" width="112" height="50" rx="14" fill="#dfd0ff" stroke="#9e7ce4" stroke-width="3" />
+                  <path d="M74 96 Q90 112 106 96 Q120 114 136 96 Q152 114 166 96 Q178 109 186 95 L186 88 Q186 80 174 80 L86 80 Q74 80 74 88 Z" fill="#fffaf5" stroke="#c3abf5" stroke-width="2" />
+                  <!-- Cute strawberries on rim -->
+                  <circle cx="92" cy="80" r="6" fill="#ff6f9e" /><circle cx="90" cy="78" r="1.6" fill="#fff" />
+                  <circle cx="168" cy="80" r="6" fill="#ff6f9e" /><circle cx="166" cy="78" r="1.6" fill="#fff" />
+                  <!-- Sprinkles -->
+                  <rect x="98" y="114" width="10" height="3.5" rx="2" fill="#ff8db7" transform="rotate(-18 103 115)" />
+                  <rect x="130" y="118" width="10" height="3.5" rx="2" fill="#ffe08a" transform="rotate(20 135 119)" />
+                  <rect x="155" y="113" width="10" height="3.5" rx="2" fill="#ffbb94" transform="rotate(-12 160 114)" />
+
+                  <!-- 3 Candles -->
+                  <g class="candles-group">
+                    <!-- Candle 1 -->
+                    <rect x="98" y="46" width="11" height="34" rx="4" fill="#ffb8d9" stroke="#e06f9f" stroke-width="2" />
+                    <line x1="103.5" y1="40" x2="103.5" y2="46" stroke="#4a3046" stroke-width="2" />
+                    <!-- Candle 2 -->
+                    <rect x="124.5" y="38" width="11" height="42" rx="4" fill="#ffe0c2" stroke="#e49464" stroke-width="2" />
+                    <line x1="130" y1="32" x2="130" y2="38" stroke="#4a3046" stroke-width="2" />
+                    <!-- Candle 3 -->
+                    <rect x="151" y="46" width="11" height="34" rx="4" fill="#d7c2ff" stroke="#8f6ee0" stroke-width="2" />
+                    <line x1="156.5" y1="40" x2="156.5" y2="46" stroke="#4a3046" stroke-width="2" />
+                  </g>
+
+                  <!-- Glowing Flames -->
+                  <g class="flames-group">
+                    <g class="flame f1">
+                      <circle cx="103.5" cy="30" r="14" fill="#ffe696" opacity="0.35" />
+                      <path d="M103.5 18 Q111 29 103.5 39 Q96 29 103.5 18 Z" fill="#ffb347" />
+                      <path d="M103.5 24 Q107 31 103.5 36 Q100 31 103.5 24 Z" fill="#fff5b8" />
+                    </g>
+                    <g class="flame f2">
+                      <circle cx="130" cy="22" r="15" fill="#ffe696" opacity="0.38" />
+                      <path d="M130 9 Q138 21 130 31 Q122 21 130 9 Z" fill="#ffb347" />
+                      <path d="M130 16 Q134 23 130 28 Q126 23 130 16 Z" fill="#fff5b8" />
+                    </g>
+                    <g class="flame f3">
+                      <circle cx="156.5" cy="30" r="14" fill="#ffe696" opacity="0.35" />
+                      <path d="M156.5 18 Q164 29 156.5 39 Q149 29 156.5 18 Z" fill="#ffb347" />
+                      <path d="M156.5 24 Q160 31 156.5 36 Q153 31 156.5 24 Z" fill="#fff5b8" />
+                    </g>
+                  </g>
+
+                  <!-- Smoke puffs (visible when blown out) -->
+                  <g class="smoke-group" aria-hidden="true">
+                    <circle class="smoke s1" cx="103.5" cy="34" r="5" fill="#dcd6e8" opacity="0" />
+                    <circle class="smoke s2" cx="130" cy="26" r="6" fill="#dcd6e8" opacity="0" />
+                    <circle class="smoke s3" cx="156.5" cy="34" r="5" fill="#dcd6e8" opacity="0" />
+                  </g>
+                </svg>
+              </button>
+            </div>
+
+            <div class="panel-actions">
+              <button id="blow-candles-btn" class="btn-magical" type="button">Blow Out Candles 💨</button>
+              <button id="confetti-burst-btn" class="btn-soft" type="button">Confetti Blast 🎉</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cute Birthday Gift Boxes -->
+        <div class="gifts-block reveal">
+          <div class="gifts-header">
+            <h3>🎁 Open Your Birthday Gift Boxes!</h3>
+            <p>Each little ribbon box hides a special note just for you 💗</p>
+          </div>
+
+          <div class="gifts-grid">
+            <button class="gift-box gift-pink" type="button" data-message="You're amazing! 💗" aria-expanded="false">
+              <div class="gift-visual">
+                <div class="gift-message-card">You're amazing! 💗</div>
+                <div class="gift-lid">
+                  <span class="gift-bow">🎀</span>
+                </div>
+                <div class="gift-body">
+                  <span class="gift-ribbon-v"></span>
+                </div>
+              </div>
+              <span class="gift-label">Gift #1 • Tap me!</span>
+            </button>
+
+            <button class="gift-box gift-lavender" type="button" data-message="Never stop smiling! 🌸" aria-expanded="false">
+              <div class="gift-visual">
+                <div class="gift-message-card">Never stop smiling! 🌸</div>
+                <div class="gift-lid">
+                  <span class="gift-bow">🎀</span>
+                </div>
+                <div class="gift-body">
+                  <span class="gift-ribbon-v"></span>
+                </div>
+              </div>
+              <span class="gift-label">Gift #2 • Tap me!</span>
+            </button>
+
+            <button class="gift-box gift-peach" type="button" data-message="You deserve the entire universe! ✨" aria-expanded="false">
+              <div class="gift-visual">
+                <div class="gift-message-card">You deserve the entire universe! ✨</div>
+                <div class="gift-lid">
+                  <span class="gift-bow">🎀</span>
+                </div>
+                <div class="gift-body">
+                  <span class="gift-ribbon-v"></span>
+                </div>
+              </div>
+              <span class="gift-label">Gift #3 • Tap me!</span>
+            </button>
+
+            <button class="gift-box gift-lilac" type="button" data-message="Stay happy forever! 🧋" aria-expanded="false">
+              <div class="gift-visual">
+                <div class="gift-message-card">Stay happy forever! 🧋</div>
+                <div class="gift-lid">
+                  <span class="gift-bow">🎀</span>
+                </div>
+                <div class="gift-body">
+                  <span class="gift-ribbon-v"></span>
+                </div>
+              </div>
+              <span class="gift-label">Gift #4 • Tap me!</span>
+            </button>
+          </div>
+
+          <div class="gifts-actions">
+            <button id="reset-gifts-btn" class="btn-soft" type="button">Wrap Gifts Again 🎁</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         7. FINAL HEARTFELT SURPRISE
+         ======================== -->
+    <section id="finale" class="section finale-section">
+      <div class="finale-bokeh" aria-hidden="true">
+        <span class="orb o1"></span>
+        <span class="orb o2"></span>
+        <span class="orb o3"></span>
+        <span class="orb o4"></span>
+      </div>
+
+      <!-- Slow rising balloons & sparkles -->
+      <div id="finale-floats" class="ambient-floats" aria-hidden="true"></div>
+
+      <div class="container finale-content">
+        <div class="finale-kicker">✨ One Last Surprise From The Heart ✨</div>
+
+        <!-- Centered glowing smiling portrait -->
+        <div class="finale-portrait-wrap reveal">
+          <div class="portrait-aura" aria-hidden="true"></div>
+          <div class="portrait-sparkles" aria-hidden="true">
+            <span class="ps ps1">✨</span>
+            <span class="ps ps2">💗</span>
+            <span class="ps ps3">🌸</span>
+            <span class="ps ps4">🎀</span>
+          </div>
+          <div class="finale-portrait-frame">
+            <img src="assets/smiling-selfie.jpg" alt="Jinia's radiant birthday smile" />
+          </div>
+        </div>
+
+        <!-- Typewriter heartfelt message -->
+        <div class="typewriter-box">
+          <div id="typewriter-lines" class="typewriter-lines" aria-live="polite"></div>
+          <span id="typewriter-cursor" class="typewriter-cursor" aria-hidden="true"></span>
+        </div>
+
+        <!-- Grand Finale Reveal -->
+        <div id="finale-big-reveal" class="finale-big-reveal" aria-live="polite">
+          <h2 class="finale-headline">
+            HAPPY BIRTHDAY MY DEAR SISSUUU JINIA!! 🎂💗🎀🧋🥹
+          </h2>
+          <div class="finale-actions">
+            <button id="replay-finale-btn" class="btn-magical btn-lg" type="button">
+              <span>Replay the Magic ✨</span>
+            </button>
+            <button id="finale-shower-btn" class="btn-soft btn-lg" type="button">
+              <span>More Confetti &amp; Love 💗</span>
+            </button>
+          </div>
+        </div>
+
+        <footer class="love-footer">
+          <p>Made with infinite love, nostalgia &amp; pastel sparkles for our precious <strong>Jinia</strong> 💗🎀</p>
+          <p class="footer-tiny">Keep shining forever, sissuuu ✨</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================
+       PHOTO VIEWER LIGHTBOX
+       ======================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Memory photo viewer">
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <button id="lb-close" class="lb-btn lb-close" type="button" aria-label="Close photo viewer">✕</button>
+      <button id="lb-prev" class="lb-btn lb-nav lb-prev" type="button" aria-label="Previous photo">‹</button>
+      <button id="lb-next" class="lb-btn lb-nav lb-next" type="button" aria-label="Next photo">›</button>
+
+      <div class="lb-content">
+        <div id="lb-frame" class="lb-image-frame">
+          <img id="lb-img" src="" alt="" />
+        </div>
+        <div class="lb-caption-bar">
+          <div>
+            <p id="lb-caption" class="lb-caption"></p>
+            <p id="lb-sub" class="lb-sub"></p>
+          </div>
+          <button id="lb-heart-btn" class="btn-soft lb-heart-btn" type="button" aria-label="Send love to this memory">💗 Love this!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
